@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Gestion de cours particuliers : élèves, planning, paiements et bilans">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Mes Cours</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="tab-today" class="tab"></section>
+    <section id="tab-planning" class="tab" hidden></section>
+    <section id="tab-students" class="tab" hidden></section>
+    <section id="tab-settings" class="tab" hidden></section>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Ajouter une séance">+</button>
+
+  <nav class="bottom">
+    <button data-tab="today" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Aujourd'hui</button>
+    <button data-tab="planning">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
+    <button data-tab="students">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.3c2.6-.4 4.6 1.2 5 4.2"/></svg>Élèves</button>
+    <button data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
+  </nav>
+
+  <!-- Fenêtre de saisie réutilisable (voir js/dialog.js) -->
+  <div id="dlgBackdrop" class="backdrop" hidden></div>
+  <form id="dlg" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden autocomplete="off">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText" class="hint"></p>
+    <div id="dlgFields"></div>
+    <div class="actions">
+      <button type="button" id="dlgCancel" class="btn ghost">Annuler</button>
+      <button type="submit" id="dlgOk" class="btn primary">Valider</button>
+    </div>
+  </form>
+
+  <!-- Proposition d'installation -->
+  <div id="installBackdrop" class="backdrop install-backdrop" hidden></div>
+  <div id="install" class="install-card" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <h2 id="installTitle">Installe Mes Cours</h2>
+    <p>Ajoute l'application à ton écran d'accueil : elle s'ouvre en plein écran et fonctionne même sans Internet.</p>
+    <p id="installHow" class="install-how" hidden></p>
+    <div class="install-actions">
+      <button type="button" id="installBtn" class="btn primary">📲 Installer l'application</button>
+      <button type="button" id="installLater" class="btn ghost">Continuer dans le navigateur</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <!-- Bilan imprimable (rempli au moment d'imprimer) -->
+  <div id="print"></div>
+
+  <!-- Le code est découpé par partie ; l'ordre de chargement compte -->
+  <script src="js/core.js"></script>
+  <script src="js/dialog.js"></script>
+  <script src="js/sessions.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/today.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/install.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
