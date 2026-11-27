@@ -14,6 +14,7 @@ Les données des élèves restent sur le téléphone (aucun serveur, aucun compt
 - **Relance de paiement** par WhatsApp en un toucher
 - Archivage des élèves (l'historique est conservé)
 - Sauvegarde / restauration (.json), export tableur (CSV)
+- Code PIN à l'ouverture (avec verrouillage en arrière-plan)
 - Thème automatique, clair ou sombre ; absences facturées ou non
 
 ## Lancer sur le PC
@@ -32,6 +33,7 @@ Puis ouvre http://localhost:5173 dans le navigateur.
   - `students.js` : élèves, fiche élève, progrès, paiements
   - `reports.js` : bilans aux parents (WhatsApp, PDF) et relances
   - `settings.js` : réglages, sauvegarde, export
+  - `security.js` : code PIN
   - `dialog.js` : fenêtre de saisie réutilisable
   - `install.js` : proposition d'installation
   - `main.js` : navigation et démarrage (chargé en dernier)

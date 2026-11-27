@@ -1,6 +1,6 @@
 // Permet à l'application de fonctionner sans connexion.
 // Pense à changer le numéro de version quand tu modifies les fichiers.
-const CACHE = 'mes-cours-v1';
+const CACHE = 'mes-cours-v2';
 const FILES = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const FILES = [
   './js/today.js',
   './js/reports.js',
   './js/settings.js',
+  './js/security.js',
   './js/install.js',
   './js/main.js',
   './manifest.webmanifest',

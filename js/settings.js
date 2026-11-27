@@ -11,6 +11,28 @@ function lastBackupText() {
   return d === 0 ? "aujourd'hui" : d === 1 ? 'hier' : `il y a ${d} jours`;
 }
 
+function securityCard() {
+  return `
+    <div class="card">
+      <h3>Code PIN</h3>
+      ${pinData ? `
+        <p class="hint">🔒 Activé : il est demandé à chaque ouverture de l'appli.</p>
+        <div class="setting">
+          <span>Verrouiller en arrière-plan</span>
+          <select id="sLockDelay">
+            ${LOCK_DELAYS.map((d) => `<option value="${d.value}" ${d.value === pinData.delay ? 'selected' : ''}>${d.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="btn-col" style="margin-top:10px">
+          <button class="btn ghost" id="sPinChange">🔑 Changer le code PIN</button>
+          <button class="btn ghost" id="sPinOff">🔓 Désactiver le code PIN</button>
+        </div>` : `
+        <p class="hint">Protège les informations de tes élèves avec un code à ${PIN_LEN} chiffres.
+          Attention : si tu l'oublies, il faudra effacer tes données (garde une sauvegarde).</p>
+        <button class="btn primary" id="sPinOn" style="width:100%">🔒 Activer le code PIN</button>`}
+    </div>`;
+}
+
 function renderSettings() {
   const s = state.settings;
   $('#tab-settings').innerHTML = `
@@ -38,6 +60,8 @@ function renderSettings() {
         </select>
       </div>
     </div>
+
+    ${securityCard()}
 
     <div class="card">
       <h3>Sauvegarde</h3>
@@ -98,7 +122,7 @@ function exportCsv() {
 }
 
 async function resetAll() {
-  if (!(await askConfirm('Tout effacer ?', 'Élèves, séances et paiements seront supprimés définitivement. Tes réglages sont conservés.', 'Tout effacer'))) return;
+  if (!(await askConfirm('Tout effacer ?', 'Élèves, séances et paiements seront supprimés définitivement. Tes réglages et ton code PIN sont conservés.', 'Tout effacer'))) return;
   state = normalize({ settings: state.settings });
   save();
   view.studentId = null;
@@ -114,6 +138,11 @@ function initSettings() {
     if (e.target.id === 'sCurrency') { s.currency = e.target.value; save(); render(); }
     if (e.target.id === 'sAbsent') { s.absentBillable = e.target.value === 'yes'; save(); toast('Enregistré'); }
     if (e.target.id === 'sTheme') { s.theme = e.target.value; save(); render(); }
+    if (e.target.id === 'sLockDelay' && pinData) {
+      pinData.delay = Number(e.target.value);
+      localStorage.setItem(PIN_KEY, JSON.stringify(pinData));
+      toast('Enregistré');
+    }
   });
   tab.addEventListener('click', (e) => {
     const id = e.target.closest('button')?.id;
@@ -121,6 +150,9 @@ function initSettings() {
     if (id === 'sRestore') $('#importFile').click();
     if (id === 'sCsv') exportCsv();
     if (id === 'sReset') resetAll();
+    if (id === 'sPinOn') setupPin();
+    if (id === 'sPinChange') askCurrentPin(setupPin);
+    if (id === 'sPinOff') disablePin();
   });
   $('#importFile').addEventListener('change', (e) => {
     if (e.target.files[0]) restore(e.target.files[0]);

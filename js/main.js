@@ -46,6 +46,11 @@ function initMain() {
   });
 
   document.addEventListener('keydown', (e) => {
+    if (!$('#lock').hidden) {
+      if (/^[0-9]$/.test(e.key)) pressKey(e.key);
+      if (e.key === 'Backspace') pressKey('del');
+      return;
+    }
     if (e.key !== 'Escape') return;
     if (!$('#dlg').hidden) return closeDialog(null);
     if (!$('#install').hidden) hideInstall();
@@ -55,7 +60,7 @@ function initMain() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     generateSeries();
-    render();
+    if (!locked) render();
   });
 }
 
@@ -69,11 +74,13 @@ initToday();
 initSessions();
 initStudents();
 initSettings();
+initSecurity();
 initInstall();
 initMain();
 
 generateSeries();
-render();
+if (pinData) lockApp();
+else render();
 
 if (location.protocol.startsWith('http')) setTimeout(showInstall, 800);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
